@@ -1,21 +1,21 @@
 const express = require("express")
 const app = express();
-const PORT = 8000;
+const PORT = 3000;
 
 
 
-app.get("/calculadora", (req, res) => {
+app.get("/operacao/:tipo", (req, res) => {
 
     try {
-        const {operacao} = req.query; // Operação matemática (Requisição)
-        const { numUm, numDois } = req.query;
+        const {tipo} = req.params; // Operação matemática (Requisição)
+        const {numUm, numDois} = req.query;
         let result = 0;
 
         if (numUm == undefined || numUm == "" || isNaN(numUm) || numDois == undefined || numDois == "" || isNaN(numDois)) {
             return res.status(400).send("Dado Inválido")
         }
 
-        switch (operacao) {
+        switch (tipo) {
             case "soma":
                 result = parseFloat(numUm) + parseFloat(numDois);
                 break;
